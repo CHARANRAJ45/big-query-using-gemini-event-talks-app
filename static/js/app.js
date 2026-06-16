@@ -19,6 +19,14 @@ const refreshIcon = refreshBtn.querySelector('.icon-sync');
 const retryBtn = document.getElementById('retry-btn');
 const lastUpdatedTime = document.getElementById('last-updated-time');
 
+// Theme Elements
+const themeToggle = document.getElementById('theme-toggle');
+const themeIconDark = document.getElementById('theme-icon-dark');
+const themeIconLight = document.getElementById('theme-icon-light');
+
+// Export Elements
+const exportCsvBtn = document.getElementById('export-csv-btn');
+
 // Stats Counters
 const countTotal = document.getElementById('count-total');
 const countFeatures = document.getElementById('count-features');
@@ -57,12 +65,29 @@ let activeTweetUpdate = null;
 // Initialization & Event Listeners
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
+    // Check local storage for theme preference
+    if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light-theme');
+        if (themeIconDark) themeIconDark.style.display = 'none';
+        if (themeIconLight) themeIconLight.style.display = 'block';
+    }
+
     fetchReleaseNotes();
     
     // Refresh handlers
     refreshBtn.addEventListener('click', () => fetchReleaseNotes(true));
     retryBtn.addEventListener('click', () => fetchReleaseNotes(true));
     
+    // Theme toggle
+    if (themeToggle) {
+        themeToggle.addEventListener('click', toggleTheme);
+    }
+
+    // CSV Export
+    if (exportCsvBtn) {
+        exportCsvBtn.addEventListener('click', exportToCSV);
+    }
+
     // Tab switching
     tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -265,6 +290,12 @@ function renderFeedGrid() {
                     </svg>
                     <span>View Docs</span>
                 </a>
+                <button class="btn btn-secondary btn-copy-sm" onclick="copyToClipboard('${update.id}', this)" title="Copy release note text to clipboard">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    <span>Copy</span>
+                </button>
                 <button class="btn btn-twitter btn-tweet-sm" onclick="openTweetModal('${update.id}')">
                     <svg viewBox="0 0 24 24" fill="currentColor" class="icon">
                         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -390,4 +421,85 @@ function submitTweet() {
     
     window.open(shareUrl, '_blank', 'width=550,height=420,referrerpolicy=no-referrer');
     closeTweetModal();
+}
+
+// ==========================================
+// Theme Toggling Logic
+// ==========================================
+function toggleTheme() {
+    const isLight = document.body.classList.toggle('light-theme');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    
+    if (isLight) {
+        if (themeIconDark) themeIconDark.style.display = 'none';
+        if (themeIconLight) themeIconLight.style.display = 'block';
+    } else {
+        if (themeIconDark) themeIconDark.style.display = 'block';
+        if (themeIconLight) themeIconLight.style.display = 'none';
+    }
+}
+
+// ==========================================
+// Clipboard Operations
+// ==========================================
+window.copyToClipboard = function(updateId, buttonElement) {
+    const update = allUpdates.find(item => item.id === updateId);
+    if (!update) return;
+    
+    const textToCopy = `📢 BigQuery Update [${update.type}] (${update.date}):\n\n${update.content_text}\n\nDocumentation: ${update.link}`;
+    
+    navigator.clipboard.writeText(textToCopy).then(() => {
+        // Visual feedback
+        buttonElement.classList.add('copied');
+        const textSpan = buttonElement.querySelector('span');
+        const originalText = textSpan.textContent;
+        textSpan.textContent = 'Copied!';
+        
+        setTimeout(() => {
+            buttonElement.classList.remove('copied');
+            textSpan.textContent = originalText;
+        }, 2000);
+    }).catch(err => {
+        console.error('Failed to copy: ', err);
+    });
+};
+
+// ==========================================
+// CSV Data Exporting
+// ==========================================
+function exportToCSV() {
+    if (filteredUpdates.length === 0) {
+        alert("No release notes available to export.");
+        return;
+    }
+    
+    const headers = ['ID', 'Date', 'Type', 'Content Text', 'Documentation Link'];
+    
+    const rows = filteredUpdates.map(item => [
+        item.id,
+        item.date,
+        item.type,
+        item.content_text,
+        item.link
+    ]);
+    
+    // Combine rows and headers escaping fields with quotes
+    const csvContent = [
+        headers.join(','),
+        ...rows.map(row => row.map(val => `"${val.replace(/"/g, '""')}"`).join(','))
+    ].join('\n');
+    
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    const filename = `bigquery_releases_${currentFilter}_${dateStamp}.csv`;
+    
+    link.setAttribute('href', url);
+    link.setAttribute('download', filename);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 }

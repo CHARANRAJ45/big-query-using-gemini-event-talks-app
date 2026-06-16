@@ -870,3 +870,160 @@ body {
         font-size: 0.75rem;
     }
 }
+
+/* ==========================================
+   Light Theme & Utility Features Overrides
+   ========================================== */
+
+body.light-theme {
+    --bg-main: #f8fafc;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --bg-card-hover: rgba(255, 255, 255, 0.98);
+    --border-color: rgba(15, 23, 42, 0.08);
+    --border-color-hover: rgba(59, 130, 246, 0.5);
+    
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    
+    --color-primary-glow: rgba(59, 130, 246, 0.08);
+    
+    --color-feature: #047857; /* Darker green for accessibility */
+    --color-feature-bg: rgba(4, 120, 87, 0.08);
+    --color-feature-border: rgba(4, 120, 87, 0.2);
+    
+    --color-issue: #be123c; /* Darker red */
+    --color-issue-bg: rgba(190, 18, 60, 0.08);
+    --color-issue-border: rgba(190, 18, 60, 0.2);
+    
+    --color-change: #b45309; /* Darker amber */
+    --color-change-bg: rgba(180, 83, 9, 0.08);
+    --color-change-border: rgba(180, 83, 9, 0.2);
+    
+    --color-depr: #7e22ce; /* Darker purple */
+    --color-depr-bg: rgba(126, 34, 206, 0.08);
+    --color-depr-border: rgba(126, 34, 206, 0.2);
+    
+    --twitter-dark: #f1f5f9;
+}
+
+body.light-theme .bg-glow {
+    opacity: 0.03;
+}
+
+body.light-theme #search-input {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+body.light-theme #search-input:focus {
+    background: #ffffff;
+}
+
+body.light-theme .modal-card {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.15);
+    color: #0f172a;
+}
+
+body.light-theme .modal-title h2,
+body.light-theme .modal-close,
+body.light-theme .user-name {
+    color: #0f172a;
+}
+
+body.light-theme .modal-close:hover {
+    color: #000000;
+}
+
+body.light-theme .modal-header,
+body.light-theme .modal-footer {
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+    border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-theme .tweet-preview-container {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.05);
+}
+
+body.light-theme #tweet-text {
+    color: #0f172a;
+}
+
+/* ==========================================
+   Utility Controls & Buttons
+   ========================================== */
+.controls-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.btn-theme {
+    padding: 0.65rem;
+    border-radius: var(--border-radius-sm);
+    aspect-ratio: 1;
+}
+
+.btn-export {
+    font-size: 0.85rem;
+    padding: 0.5rem 1.1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+}
+
+.btn-export:hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: var(--color-primary);
+    color: #60a5fa;
+}
+
+body.light-theme .btn-export:hover {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.btn-copy-sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.btn-copy-sm:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+}
+
+body.light-theme .btn-copy-sm {
+    background: rgba(15, 23, 42, 0.02);
+}
+
+body.light-theme .btn-copy-sm:hover {
+    background: rgba(15, 23, 42, 0.06);
+}
+
+.btn-copy-sm.copied {
+    background: var(--color-feature-bg) !important;
+    color: var(--color-feature) !important;
+    border-color: var(--color-feature-border) !important;
+}
+
+/* Responsive adjust for actions bar */
+@media (max-width: 600px) {
+    .controls-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-export {
+        width: 100%;
+        text-align: center;
+    }
+}
+
