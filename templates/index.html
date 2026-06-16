@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Pulse - Latest Feed & Social Sharing</title>
+    <meta name="description" content="Stay up to date with the latest Google Cloud BigQuery release notes. Search, filter, and share updates on Twitter instantly.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/google-cloud.png">
+</head>
+<body>
+    <!-- Background glows for modern space aesthetic -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <!-- Custom SVG representing BigQuery and Pulse -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>BigQuery <span>Release Pulse</span></h1>
+                    <p>Real-time updates, filtered insight, and instant social sharing</p>
+                </div>
+            </div>
+            <div class="refresh-control">
+                <div class="status-info">
+                    <span class="status-label">Last updated:</span>
+                    <span id="last-updated-time" class="status-time">Loading...</span>
+                </div>
+                <button id="refresh-btn" class="btn btn-primary btn-refresh" title="Refresh release notes">
+                    <svg class="icon icon-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3 3 3m-3-3v12" />
+                    </svg>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Overview Cards -->
+        <section class="stats-overview">
+            <div class="stat-card" id="stat-total">
+                <div class="stat-icon total">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                </div>
+                <div class="stat-details">
+                    <h3 id="count-total">0</h3>
+                    <p>Total Updates</p>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-features">
+                <div class="stat-icon features">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                </div>
+                <div class="stat-details">
+                    <h3 id="count-features">0</h3>
+                    <p>Features</p>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-issues">
+                <div class="stat-icon issues">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <div class="stat-details">
+                    <h3 id="count-issues">0</h3>
+                    <p>Issues / Fixes</p>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-changes">
+                <div class="stat-icon changes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                    </svg>
+                </div>
+                <div class="stat-details">
+                    <h3 id="count-changes">0</h3>
+                    <p>Changes / Others</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters and Search -->
+        <section class="controls-panel">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" id="search-input" placeholder="Search release notes by keywords (e.g. Gemini, SQL, table)..." autocomplete="off">
+                <button id="search-clear-btn" class="search-clear" style="display: none;">&times;</button>
+            </div>
+            
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-type="all">All Updates</button>
+                <button class="tab-btn" data-type="feature">Features</button>
+                <button class="tab-btn" data-type="issue">Issues</button>
+                <button class="tab-btn" data-type="change">Changes / Rest</button>
+            </div>
+        </section>
+
+        <!-- Main Feed Grid -->
+        <main class="feed-section">
+            <div id="loading-state" class="feed-state-box">
+                <div class="spinner"></div>
+                <p>Retrieving BigQuery release notes...</p>
+            </div>
+
+            <div id="error-state" class="feed-state-box" style="display: none;">
+                <div class="error-icon">⚠️</div>
+                <h3>Failed to load release notes</h3>
+                <p id="error-message">An error occurred while fetching the Google Cloud RSS feed.</p>
+                <button id="retry-btn" class="btn btn-secondary">Retry Fetch</button>
+            </div>
+
+            <div id="empty-state" class="feed-state-box" style="display: none;">
+                <div class="empty-icon">🔍</div>
+                <h3>No updates match your search</h3>
+                <p>Try adjusting your filters or typing different keywords.</p>
+                <button id="clear-filters-btn" class="btn btn-secondary">Clear Filters</button>
+            </div>
+
+            <div id="feed-grid" class="feed-grid">
+                <!-- Javascript will inject release note cards here -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>BigQuery Release Pulse &bull; Powered by Google Cloud Release Feeds</p>
+            <p class="footer-links">
+                <a href="https://docs.cloud.google.com/bigquery/docs/release-notes" target="_blank" rel="noopener noreferrer">Official Release Notes</a> &bull; 
+                <a href="https://github.com/google" target="_blank" rel="noopener noreferrer">Google Cloud Open Source</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Twitter Composer Modal -->
+    <div id="tweet-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg class="modal-twitter-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    <h2>Compose Tweet</h2>
+                </div>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tweet-preview-container">
+                    <div class="tweet-user">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=80&h=80&q=80" alt="User Avatar" class="tweet-avatar">
+                        <div class="tweet-user-info">
+                            <span class="user-name">You</span>
+                            <span class="user-handle">@cloud_developer</span>
+                        </div>
+                    </div>
+                    
+                    <textarea id="tweet-text" rows="5" placeholder="What's happening?"></textarea>
+                    
+                    <div class="tweet-preview-meta">
+                        <span class="tweet-url-note">🔗 A link to the release note will be appended.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="char-count-wrapper">
+                    <span id="char-count">0</span>/280
+                    <div class="progress-ring-container">
+                        <svg class="progress-ring" width="20" height="20">
+                            <circle class="progress-ring__background" stroke="#2a3342" stroke-width="2" fill="transparent" r="8" cx="10" cy="10"/>
+                            <circle class="progress-ring__circle" stroke="#3b82f6" stroke-width="2" fill="transparent" r="8" cx="10" cy="10"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+                    <button id="modal-submit-btn" class="btn btn-twitter">
+                        <span>Share on X</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Bundle -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
