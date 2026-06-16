@@ -1,15 +1,17 @@
 # BigQuery Release Pulse
 
-An elegant, premium, dark-themed Flask web application that aggregates Google Cloud BigQuery release notes and provides interactive filtering, keyword search, and advanced sharing options (composed Twitter/X posts).
+An elegant, premium, dual-themed Flask web application that aggregates Google Cloud BigQuery release notes and provides interactive filtering, keyword search, clipboard copying, CSV exports, and advanced X/Twitter sharing options.
 
 ## 🚀 Features
 
-- **Automated Atom XML Parsing**: Retrieves updates from the official Google Cloud BigQuery feed and splits multi-topic daily entries into individual release items.
-- **Performant In-Memory Cache**: Fast loading times with a automatic 10-minute cache on the Flask server.
+- **Automated Atom XML Parsing**: Retrieves updates from the official Google Cloud BigQuery feed and splits multi-topic daily entries into individual release items for cleaner viewing and sharing.
+- **Performant In-Memory Cache**: Fast loading times with an automatic 10-minute cache on the Flask server (can be bypassed using the "Refresh" control).
+- **Responsive Dual-Theme UI**: Gorgeous modern design featuring a Moon/Sun switch to toggle between a Space Dark theme and a clean Slate Light theme. Remembers user preference in `localStorage`.
 - **Smart Filtering & Searching**: Instantly search by keywords (such as `Gemini`, `SQL`, `table`) and filter by update category (`Features`, `Issues`, `Changes`) client-side.
-- **Stats Dashboard**: A premium, modern dashboard showing live animated counters for each category.
-- **Custom Tweet Composer**: Opens a rich dialog resembling a social media interface with character limits (enforcing the 280-char cap, keeping 23-char buffer for the link) and a dynamic circular progress ring.
-- **Modern Cyber-Dark Theme**: Designed using glassmorphism, responsive grids, custom scrollbars, animated gradients, and interactive hover glow elements.
+- **Stats Dashboard**: A premium dashboard showing live animated counters for each category (Features, Issues, Changes).
+- **Copy to Clipboard Utility**: One-click copy for individual release cards to grab formatted details with automatic "Copied!" button feedback.
+- **Export to CSV**: Client-side parsing and download of the current filtered/searched release notes as a CSV spreadsheet.
+- **Custom Tweet Composer**: Replicates X/Twitter's native composer UI including editable text area, character limit indicators (enforcing the 280-char cap, keeping a 23-char buffer for the link) and a dynamic circular progress ring.
 
 ## 🛠️ Tech Stack
 
@@ -18,10 +20,11 @@ An elegant, premium, dark-themed Flask web application that aggregates Google Cl
 
 ## 📂 Project Structure
 
-- [app.py](file:///C:/Users/chand/agy-cli-projects/bq-release-notes-app/app.py): Flask application file containing endpoints, parser, and caching logic.
-- [templates/index.html](file:///C:/Users/chand/agy-cli-projects/bq-release-notes-app/templates/index.html): HTML page with structural layout and tweet composer dialog.
-- [static/css/styles.css](file:///C:/Users/chand/agy-cli-projects/bq-release-notes-app/static/css/styles.css): Premium custom styling rules, CSS variables, and keyframe animations.
-- [static/js/app.js](file:///C:/Users/chand/agy-cli-projects/bq-release-notes-app/static/js/app.js): Application logic for API integration, rendering, stats anims, filtering, search, and Tweet composer character validation.
+- [app.py](file:///C:/Users/chand/agy-cli-projects/bq-release-notes-app/app.py): Flask application file containing endpoints, XML parser, and caching logic.
+- [templates/index.html](file:///C:/Users/chand/agy-cli-projects/bq-release-notes-app/templates/index.html): HTML page with structural layout, stats dashboard, control actions, and modals.
+- [static/css/styles.css](file:///C:/Users/chand/agy-cli-projects/bq-release-notes-app/static/css/styles.css): Premium custom styling rules, theme override variables, and animations.
+- [static/js/app.js](file:///C:/Users/chand/agy-cli-projects/bq-release-notes-app/static/js/app.js): Application logic for API integration, rendering, stats animations, search, filtering, theme storage, copying, CSV downloads, and Tweet validation.
+- [.gitignore](file:///C:/Users/chand/agy-cli-projects/bq-release-notes-app/.gitignore): Git ignore list for virtual environments, caches, and temporary download files.
 
 ## 🏃 Running the Application
 
